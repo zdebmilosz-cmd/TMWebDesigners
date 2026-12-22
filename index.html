@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TMWebDesigners | Websites for London trades. See yours first.</title>
+<meta name="description" content="Websites for London plumbers, barbers, roofers and local services. See a preview before you pay.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Public+Sans:wght@400;600;700&family=Barlow+Condensed:wght@700&family=Playfair+Display:ital,wght@0,700;1,700&family=Archivo:wght@800&display=swap" rel="stylesheet">
+<style>
+/* ===== 1. BRAND: colours and fonts ===== */
+:root{
+  --paper:#f3f5f2; --ink:#10231c; --green:#0e4d3a; --yellow:#ffc933; --white:#fff; --muted:#4a5c54;
+  --head:'Bricolage Grotesque',Arial,sans-serif; --body:'Public Sans',Arial,sans-serif;
+}
+/* ===== 2. BASE ===== */
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html,.screen{scroll-behavior:auto!important}}
+body{font:1rem/1.6 var(--body);background:var(--paper);color:var(--ink)}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.15}
+h1{font-size:clamp(2.5rem,9vw,4.75rem)} h2{font-size:clamp(1.8rem,5vw,2.75rem);margin-bottom:.75rem}
+a{color:inherit} img{display:block;max-width:100%}
+:focus-visible{outline:3px solid #d97900;outline-offset:2px}
+.wrap{width:min(100% - 2rem,68rem);margin:auto}
+section{padding:3.5rem 0}
+.btn{display:inline-block;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);padding:.75rem 1.25rem;font:600 1rem var(--body);text-decoration:none;cursor:pointer;border-radius:4px;text-align:center}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.link{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1rem 0}
+.logo{font:700 1.3rem var(--head);text-decoration:none}
+/* ===== 3. HERO ===== */
+.hero{background:var(--green);color:var(--white)}
+.hero p{max-width:36rem;margin:1.25rem 0;font-size:1.15rem}
+.hero .note{border-left:5px solid var(--yellow);padding-left:1rem;font-size:1rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem}
+/* ===== 4. DEMO SHELL ===== */
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.bar button{font:600 .95rem var(--body);padding:.55rem .9rem;border:2px solid var(--ink);background:var(--white);color:var(--ink);border-radius:4px;cursor:pointer}
+.bar button[aria-pressed=true],.bar button[aria-selected=true]{background:var(--ink);color:var(--white)}
+.frame{margin:auto;border:8px solid var(--ink);border-radius:14px;background:var(--white);overflow:hidden;max-width:100%}
+.frame.mobile{max-width:23rem;border-radius:32px}
+.screen{container-type:inline-size;height:min(46rem,80vh);overflow-y:auto;scroll-behavior:smooth;position:relative}
+/* ===== 5. DEMO MINI-SITES: shared basics, then one block per business ===== */
+.site{line-height:1.55;background:#fff;color:#1b1b1b}
+.site button{font:600 .95rem var(--body);cursor:pointer}
+.s-nav{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.3rem;padding:.6rem 1rem}
+.s-links{display:flex;flex-wrap:wrap}
+.s-links button{background:none;border:0;color:inherit;padding:.4rem .5rem}
+.s-sec{padding:2rem 1.25rem}
+.s-btn{background:var(--a);color:#111;border:2px solid var(--a);padding:.65rem 1rem}
+.s-btn.alt{background:transparent;color:inherit;border-color:currentColor}
+.s-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.sample{font-size:.82rem;opacity:.85;margin-top:.75rem}
+.site details{border-bottom:1px solid currentColor;padding:.7rem 0}
+.s-foot{padding:1.5rem 1.25rem;font-size:.85rem;background:#161616;color:#eee}
+.site table{margin:0;font-size:.92rem}.site th,.site td{border-bottom:1px solid #9aa;padding:.6rem .4rem}
+/* Photo box: shows a gradient and trade label if the picture fails to load */
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--c),#666);color:#fff;aspect-ratio:4/3}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph.failed::after{content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:1rem;font-weight:700}
+
+/* --- Brookfield: utility, emergency first --- */
+.d-plumb{--f:'Barlow Condensed',Arial Narrow,sans-serif;background:#eef1f5}
+.d-plumb h3,.d-plumb h4{font-family:var(--f);text-transform:uppercase;letter-spacing:.02em}
+.d-plumb .dispatch{background:var(--a);color:#111;font-weight:700;padding:.45rem 1rem;text-align:center;font-size:.9rem}
+.d-plumb .s-nav{background:var(--c);color:#fff}
+.d-plumb .brand{font:700 1.3rem var(--f);text-transform:uppercase}
+.d-plumb .s-hero{background:var(--c);color:#fff;padding:1.25rem}
+.d-plumb h3{font-size:2.3rem}
+.d-plumb .triage{display:grid;gap:.75rem;margin-top:1rem}
+.d-plumb .tri{background:#fff;color:#111;padding:1rem;border-top:8px solid var(--a)}
+.d-plumb .tri+.tri{border-color:#3d78b8}
+.d-plumb .tri h4{font-size:1.5rem}
+.d-plumb .tri button{width:100%;margin-top:.6rem}
+.d-plumb .tri+.tri button{background:var(--c);border-color:var(--c);color:#fff}
+.d-plumb h4{font-size:1.6rem;margin-bottom:.6rem}
+.d-plumb .panel{background:#fff;border:2px solid var(--c);padding:.5rem .75rem}
+.d-plumb .panel button{background:var(--c);color:#fff;border:0;padding:.3rem .6rem}
+.d-plumb .checks{list-style:none;padding:0;display:grid;gap:.5rem}
+.d-plumb .checks li{background:#fff;border-left:6px solid var(--a);padding:.6rem .8rem}
+.d-plumb .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:1rem}
+
+/* --- Fade & Co.: editorial shopfront --- */
+.d-barber{--f:'Playfair Display',Georgia,serif;background:#f6efe4;color:#2b1a14}
+.d-barber h3,.d-barber h4,.d-barber .brand{font-family:var(--f)}
+.d-barber .s-nav{background:#f6efe4;border-bottom:3px double var(--c);flex-direction:column}
+.d-barber .brand{font-size:1.7rem;font-style:italic;color:var(--c)}
+.d-barber .s-hero{background:var(--c);color:#f8ecd9;text-align:center;padding:2rem 1.25rem}
+.d-barber h3{font-size:2.6rem;font-weight:700;max-width:16ch;margin:.75rem auto}
+.d-barber .s-actions{justify-content:center}
+.d-barber .s-btn{border-radius:99px}
+.d-barber .badge{display:inline-block;border:1px solid var(--a);color:var(--a);border-radius:99px;padding:.2rem .9rem;font-size:.85rem}
+.d-barber .look{display:grid;grid-template-columns:3fr 2fr;gap:.5rem;padding:.5rem;background:#2b1a14}
+.d-barber .look .ph{aspect-ratio:auto;min-height:8rem}
+.d-barber .look .ph:first-child{grid-row:span 2;min-height:18rem}
+.d-barber h4{font-size:1.8rem;text-align:center;margin-bottom:1rem}
+.d-barber .menu{list-style:none;padding:0;max-width:34rem;margin:auto}
+.d-barber .menu li{margin-bottom:1rem}
+.d-barber .line{display:flex;align-items:baseline;gap:.5rem;font:700 1.15rem var(--f)}
+.d-barber .line i{flex:1;border-bottom:2px dotted #9b7b55}
+.d-barber .menu button{background:none;border:0;border-bottom:2px solid var(--c);color:var(--c);padding:0}
+.d-barber .hours{background:#2b1a14;color:#f8ecd9;text-align:center}
+.d-barber .steps{list-style:none;padding:0;text-align:center;display:grid;gap:1rem;font-family:var(--f);font-size:1.15rem}
+
+/* --- Northgate: architectural, survey led --- */
+.d-roof{--f:'Archivo',Arial,sans-serif;background:#fff;color:#1c2125}
+.d-roof h3,.d-roof h4,.d-roof .brand{font-family:var(--f);font-weight:800;letter-spacing:-.02em}
+.d-roof .s-nav{background:#fff;border-bottom:5px solid var(--c)}
+.d-roof .brand{text-transform:uppercase;border-left:12px solid var(--a);padding-left:.5rem}
+.d-roof .s-hero{background:var(--c);color:#fff;padding:1.5rem 1.25rem}
+.d-roof h3{font-size:2.2rem;text-transform:uppercase;border-top:6px solid var(--a);padding-top:.75rem;margin-bottom:.5rem}
+.d-roof .s-btn{border-radius:0}
+.d-roof .bda{display:grid;gap:2px;background:#fff;margin-top:1.25rem;border:2px solid #fff}
+.d-roof figure{position:relative}
+.d-roof figcaption{position:absolute;left:0;top:0;z-index:1;background:var(--a);color:#111;font-weight:800;text-transform:uppercase;padding:.2rem .7rem}
+.d-roof .s-sec{border-bottom:2px solid var(--c)}
+.d-roof h4{font-size:1.5rem;text-transform:uppercase;margin-bottom:.8rem}
+.d-roof .specs{display:grid;border:2px solid var(--c)}
+.d-roof .spec{padding:1rem;border-bottom:2px solid var(--c)}
+.d-roof .spec dl{font-size:.9rem;margin:.5rem 0}.d-roof dt{font-weight:700}.d-roof dd{margin-bottom:.3rem}
+.d-roof .spec button,.d-roof td button{background:var(--c);color:#fff;border:0;padding:.4rem .7rem}
+.d-roof .warn{border:3px solid var(--a);background:#fff4ec;padding:1rem;margin-top:1rem}
+
+.drawer{position:sticky;bottom:0;z-index:3;background:#fff;color:#111;border-top:4px solid var(--c);box-shadow:0 -8px 24px rgba(0,0,0,.25);padding:1rem 1.25rem;max-height:min(30rem,70vh);overflow-y:auto}
+.drawer[hidden]{display:none}
+.drawer h4{font-size:1.2rem;margin:0}
+.drawer form{gap:.6rem;margin-top:.6rem}
+.drawer .row{display:flex;justify-content:space-between;align-items:start;gap:1rem}
+.drawer .go{background:var(--c);color:#fff;border:0;border-radius:6px;padding:.7rem}
+.drawer .x{background:#fff;border:2px solid #444;border-radius:6px;padding:.25rem .6rem;color:#111}
+@container (min-width:36rem){
+  .s-sec{padding:2.5rem 2rem}
+  .d-plumb .s-hero{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;padding:2rem}
+  .d-plumb .triage{margin:0}
+  .d-plumb .two{display:grid;grid-template-columns:3fr 2fr;gap:1.5rem}
+  .d-barber .s-nav{flex-direction:row}
+  .d-barber h3{font-size:3.6rem}
+  .d-barber .steps{grid-template-columns:repeat(3,1fr)}
+  .d-roof .bda,.d-roof .specs{grid-template-columns:repeat(3,1fr)}
+  .d-roof .spec{border-bottom:0;border-right:2px solid var(--c)}.d-roof .spec:last-child{border-right:0}
+}
+/* ===== 6. PRICING, FAQ, FORM, LEGAL ===== */
+.cols{display:grid;gap:2rem}
+@media (min-width:48rem){.cols{grid-template-columns:1fr 1fr}}
+.prices{background:var(--white)}
+.price{font:700 3rem var(--head)}
+.box{border-top:5px solid var(--green);padding-top:1rem}
+.callout{background:var(--paper);border-left:5px solid var(--yellow);padding:1rem;margin-top:1.5rem}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:2rem 0 1rem}th,td{text-align:left;vertical-align:top;padding:.6rem;border-bottom:1px solid var(--muted)}
+details{border-bottom:1px solid var(--muted);padding:.8rem 0} summary{font-weight:600;cursor:pointer}
+form{display:grid;gap:1rem}
+label{display:grid;gap:.3rem;font-weight:600}
+input,select,textarea{font:inherit;padding:.65rem;border:2px solid var(--muted);border-radius:4px;background:var(--white);color:var(--ink);width:100%}
+.trap{position:absolute;left:-9999px}
+.copy{font:600 .85rem var(--body);padding:.25rem .7rem;margin-left:.5rem;border:2px solid var(--ink);background:var(--white);color:var(--ink);border-radius:4px;cursor:pointer}
+footer{background:var(--ink);color:var(--white);padding:2rem 0}
+footer p{margin:.3rem 0}
+dialog{width:min(100% - 2rem,42rem);max-height:85vh;margin:auto;padding:1.5rem;border:3px solid var(--ink);border-radius:10px;color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h3{margin:1.25rem 0 .4rem} dialog ul{padding-left:1.2rem}
+</style>
+</head>
+<body>
+
+<div class="wrap"><header>
+  <a class="logo" href="#">TMWebDesigners</a>
+  <a class="btn" href="#quote">Request your preview</a>
+</header></div>
+
+<main>
+<section class="hero"><div class="wrap">
+  <h1>See your new website before you pay for it.</h1>
+  <p>Clear, fast websites for London plumbers, barbers, roofers and other local businesses, designed to make it easy to call, message or book you. Ask for a preview and we’ll reply within two working days.</p>
+  <div class="actions">
+    <a class="btn" href="#quote">Request your preview</a>
+    <a class="btn ghost" data-wa>Message us on WhatsApp</a>
+  </div>
+  <p class="note">Preview first: we design a sample using your business details. If you don’t like it, you owe nothing.</p>
+  <p data-areas></p>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2>Try a demo site</h2>
+  <p>These businesses are made up to show what yours could look like. Tap around: nothing is sent.</p>
+  <div class="bar" id="tabs" role="tablist" aria-label="Choose a demo"></div>
+  <div class="bar" role="group" aria-label="Preview size">
+    <button data-view="desktop" aria-pressed="true">Desktop view</button>
+    <button data-view="mobile" aria-pressed="false">Mobile view</button>
+  </div>
+  <div class="frame" id="frame" role="tabpanel"><div class="screen" id="screen"></div></div>
+</div></section>
+
+<section class="prices" id="pricing"><div class="wrap">
+  <h2>Straightforward pricing</h2>
+  <div class="cols">
+    <div class="box"><p class="price" data-build></p><h3>Website build (founding rate)</h3>
+      <p>Pay <strong data-half></strong> when you approve the preview, and <strong data-half></strong> before launch.</p></div>
+    <div class="box"><p class="price"><span data-care></span><small> a month</small></p><h3>Care plan (optional)</h3>
+      <p>Hosting, security updates, small text or photo changes, Google Business Profile updates, seasonal offers and booking-link checks.</p></div>
+  </div>
+  <div class="callout">
+    <h3>If you cancel the care plan</h3>
+    <p>Give <span data-notice></span> days’ notice. Our hosting and updates stop at the end of that period. If your build is paid in full, we send you the site files and help you move them. Your domain stays yours. You then pay for your own domain and hosting, and we quote any later edits before starting them.</p>
+  </div>
+  <div class="scroll"><table>
+    <tr><th></th><th>With us</th><th>Doing it yourself</th></tr>
+    <tr><th>Design and wording</th><td>Written and built for you</td><td>Your evenings, using a template</td></tr>
+    <tr><th>Phones</th><td>Call and message buttons set up and tested</td><td>You set up and test them</td></tr>
+    <tr><th>Cost</th><td><span data-build></span>, care plan optional</td><td>Builder subscription plus your time</td></tr>
+  </table></div>
+  <p>A website can help people find and check you, but nobody can guarantee a Google ranking or a number of enquiries.</p>
+  <blockquote id="quoteProof" hidden></blockquote>
+  <h2 style="margin-top:3rem">Common questions</h2>
+  <details><summary>What does the preview cost?</summary><p>Nothing. You only pay if you decide to go ahead.</p></details>
+  <details><summary>How long does it take?</summary><p>Most small sites can be ready within two weeks of receiving your details and photos.</p></details>
+  <details><summary>Do I have to take the care plan?</summary><p>No. Without it, you arrange and pay for your own domain, hosting or server, and updates.</p></details>
+  <details><summary>Is my domain name included?</summary><p>You register it in your own name and pay the registrar directly, so it stays yours. We help you set it up.</p></details>
+</div></section>
+
+<section id="quote"><div class="wrap cols">
+  <div>
+    <h2>Request your preview</h2>
+    <p>Tell us about your business and we’ll reply within two working days.</p>
+    <p><a data-mail></a><button type="button" class="copy" id="copy">Copy email</button><br><span id="copied" role="status"></span></p>
+    <p><a data-phone></a><br><a data-wa>Message us on WhatsApp</a></p>
+  </div>
+  <form id="form">
+    <label>Your name<input name="name" autocomplete="name" required></label>
+    <label>Business name<input name="business" autocomplete="organization" required></label>
+    <label>Email<input type="email" name="email" autocomplete="email" required></label>
+    <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
+    <label>Type of business<select name="trade"><option>Plumbing</option><option>Barber</option><option>Roofing</option><option>Other local service</option></select></label>
+    <label>Borough and what you need<textarea name="message" rows="4" required></textarea></label>
+    <input class="trap" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p><small>We only use these details to reply to your enquiry. <a data-terms>Privacy notice</a>.</small></p>
+    <button class="btn" id="send">Send request</button>
+    <p id="mailNote"><small>This opens your email app with the message filled in. You then press send. No email app? Copy our address or use WhatsApp.</small></p>
+    <p id="status" role="status"></p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p class="logo">TMWebDesigners</p>
+  <p data-areas></p>
+  <p data-trader hidden></p>
+  <p><a data-terms>Terms and privacy</a></p>
+  <p>© <span id="year"></span> TMWebDesigners, TMWebDesigners.com</p>
+</div></footer>
+
+<!-- ===== TERMS AND PRIVACY (check before launch) ===== -->
+<dialog id="legal" aria-labelledby="legalTitle">
+  <form method="dialog"><button class="btn" aria-label="Close terms and privacy">Close ✕</button></form>
+  <h2 id="legalTitle" tabindex="-1">Terms and privacy</h2>
+  <p>A summary of our terms. Your signed agreement sets out the full detail.</p>
+  <h3>Payment and cancellation</h3>
+  <ul><li>Build: <span data-build></span>, in two halves of <span data-half></span>.</li><li>The first payment is not refundable once work on your approved preview has started.</li></ul>
+  <h3>Revisions</h3>
+  <p>Two rounds of minor changes (wording, images, colours), each sent as one list. Redesigns, extra pages and changes after final approval are quoted first.</p>
+  <h3>Ownership</h3>
+  <p>Your logo, text and photos remain yours. Rights in the website we build for you transfer to you once it is paid in full. Stock images, fonts and third-party tools stay under their own licences.</p>
+  <h3>Domain</h3>
+  <p>You register your domain in your own name and pay the registrar.</p>
+  <h3>Care plan</h3>
+  <p><span data-care></span> a month, optional. Cancel with <span data-notice></span> days’ notice. After that you arrange your own hosting and updates.</p>
+  <h3>Results</h3>
+  <p>We do not guarantee search rankings or enquiry numbers.</p>
+  <h3>Privacy notice</h3>
+  <p data-trader hidden></p>
+  <p>TMWebDesigners is responsible for the details you send us. Contact <a data-mail></a>.</p>
+  <ul>
+    <li><strong>What:</strong> your name, business name, email, phone and message.</li>
+    <li><strong>Why:</strong> to answer your enquiry and prepare or deliver your website. Our lawful basis is taking steps towards a contract, or our legitimate interest in replying.</li>
+    <li><strong>Who else handles it:</strong> our email, form and hosting providers (for example Google or Formspree), and WhatsApp if you message us. Some may process data outside the UK. Fonts and demo photos load from Google and Pexels, which receive your IP address.</li>
+    <li><strong>How long:</strong> up to 12 months for enquiries that go no further. Client records are kept as long as tax and legal rules require.</li>
+    <li><strong>Your rights:</strong> you can ask to see, correct or delete your details, or object to their use. You can complain to the Information Commissioner’s Office at ico.org.uk.</li>
+  </ul>
+  <form method="dialog" style="margin-top:1rem"><button class="btn">Close terms and privacy</button></form>
+</dialog>
+
+<script>
+/* ===== EDIT ME: contact details, prices, links ===== */
+const CONFIG = {
+  email: "TMWebDesigners1@gmail.com",
+  phone: "+44 7395 308138",
+  whatsapp: "447395308138",
+  areas: "Serving all London boroughs.",
+  owners: "Milosz Zdeb and Thomas Lee",      // both owners' full names (required before launch); hidden while empty
+  address: "",     // postal address for documents (required before launch); hidden while empty
+  build: 135,
+  care: 19.99,
+  noticeDays: 30,
+  formspree: "https://formspree.io/f/xeakpebk",   // e.g. "https://formspree.io/f/abcdwxyz" (empty = opens email app)
+  terms: "",       // empty = in-page pop-up; or a page address such as "/terms"
+  testimonial: ""  // real client quote and name only; hidden while empty
+};
+/* ===== EDIT ME: photos =====
+   Stock placeholders from Pexels (pexels.com/license). To swap: replace a link with your own file, e.g. "img/van.jpg".
+   The number in each link is the Pexels photo ID. */
+const px = (id, file) => `https://images.pexels.com/photos/${id}/${file || "pexels-photo-" + id + ".jpeg"}?auto=compress&cs=tinysrgb&w=1200`;
+const SLOT = "Sample layout — verified details added on build";
+
+/* ===== EDIT ME: demo businesses (all fictional; 020 7946 0xxx numbers are reserved for drama) ===== */
+const DEMOS = [
+  {tab:"Plumbing", layout:"plumb", name:"Brookfield Plumbing & Heating", area:"Harrow", colour:"#0a1f3d", accent:"#ffb400", phone:"020 7946 0112",
+   head:"Boiler or pipe problem in Harrow?", text:"Urgent leaks and no heating, or planned work at a price agreed up front.",
+   hero:[px(7859953),"Hands adjusting a boiler system"],
+   primary:"Request a visit", secondary:"Call 020 7946 0112",
+   trust:[["Price agreed first","Call-out terms explained before we travel"],["Gas work credentials",SLOT],["Insurance and warranty",SLOT]],
+   rates:[
+     ["Emergency call-out","£90","Includes the first hour. Then £40 per extra half hour."],
+     ["Fault finding, no heating","£90","Same call-out terms. Repair quoted before parts are ordered."],
+     ["Boiler service","£95","Planned visit, fixed price."],
+     ["Tap fitting","£110","Fixed labour price. Tap not included."]],
+   priceNote:"Sample London prices including VAT. Parts and parking are extra, at cost and agreed first.",
+   galleryTitle:"On the job",
+   gallery:[[px(6419128),"Pipework installation"],[px(16509869,"free-photo-of-close-up-of-man-using-a-spanner.jpeg"),"Tightening a fitting"],[px(29226620,"free-photo-of-professional-plumber-installing-a-radiator-pipe.jpeg"),"Radiator pipework"]],
+   steps:["Tell us the problem and your postcode.","We confirm the price basis and a time.","The work is done and you get a written invoice."],
+   faqs:[["What counts as an emergency?","An active leak, or no heating or hot water. If you smell gas, leave the property and call the National Gas Emergency Service on 0800 111 999."],["Is there a warranty?","The warranty length and terms are set out here. " + SLOT + "."],["Do prices include VAT?","The sample prices shown include VAT."]],
+   options:["Emergency call-out","Boiler service","Tap fitting","Something else"]},
+  {tab:"Barber", layout:"barber", name:"Fade & Co.", area:"Ealing", colour:"#4a1620", accent:"#e6c98f", phone:"020 7946 0234",
+   head:"Sharp fades. Walk in or book your chair.", text:"A neighbourhood barbershop in Ealing for cuts, fades and beards.",
+   hero:[px(39559270),"Barber working on a fade with clippers"],
+   primary:"Book a chair", secondary:"WhatsApp the shop",
+   trust:[["Open six days","Tuesday to Sunday"],["Walk-ins welcome","Message to check the wait"],["Customer reviews",SLOT]],
+   rates:[["Haircut","£24","Scissor or clipper cut, finished and styled."],["Skin fade","£28","Blended down to the skin."],["Beard trim","£14","Shape and line-up."],["Cut and beard","£36","Both in one sitting."]],
+   priceNote:"Sample prices, including any VAT.",
+   galleryTitle:"Shop gallery",
+   gallery:[[px(6487911),"Cut from behind"],[px(39559261),"At the chair"],[px(12464841),"Razor detail"]],
+   extra:`<p><strong>Opening hours</strong><br>Tuesday to Friday: 10am to 7pm<br>Saturday: 9am to 6pm<br>Sunday: 10am to 4pm<br>Monday: closed</p>`,
+   steps:["Pick a cut and a day.","The shop confirms your time on WhatsApp.","Turn up and take your chair."],
+   faqs:[["Can I just walk in?","Yes. Booked customers are seen at their time, so there may be a short wait."],["What if I need to cancel?","Send a message as early as you can so the chair can go to someone else."],["Not happy with the cut?","Tell us before you leave and we will adjust it."]],
+   options:["Haircut","Skin fade","Beard trim","Cut and beard"]},
+  {tab:"Roofing", layout:"roof", name:"Northgate Roofing", area:"Barnet", colour:"#283036", accent:"#ff6a13", phone:"020 7946 0356",
+   head:"Roof repairs you can see and check.", text:"Photo-verified inspections for flat and pitched roofs, with findings sent to you.",
+   hero:[px(38524253),"Roofer working on a house roof"],
+   primary:"Arrange a survey", secondary:"Call about a leak",
+   trust:[["Photo report","Dated photos of what we find"],["Insurance and memberships",SLOT],["Workmanship guarantee",SLOT]],
+   rates:[
+     ["Slipped tile repair","from £180","Pitched roofs. Match tiles to the existing slate, clay or concrete."],
+     ["Gutter clearing","from £90","Clear and check flow, with photos."],
+     ["EPDM flat roof","from £1,800","Up to 10 m². Single-ply rubber membrane, trims and drainage checked."],
+     ["Re-roof or ridge work","Survey first","Priced after inspecting timbers, underlay and access."]],
+   priceNote:"Sample guide prices including VAT. Scaffolding, access and timber repairs are quoted after a survey.",
+   galleryTitle:"Recent types of work",
+   gallery:[[px(31763534),"Roof under renovation"],[px(37623622),"Tiling a pitched roof"],[px(38781400),"Flat roof waterproofing"]],
+   systems:[["Pitched tiles and slates","Slipped or broken tiles, ridges and verges","Tiles, battens, underlay and flashing","Slipped tile"],["EPDM flat roofs","Single-ply rubber membrane for extensions and garages","Deck condition, falls, trims and outlets","Flat roof"],["Guttering","Clearing, joints and downpipes","Flow, fixings and fascia boards","Gutters"]],
+   steps:["Survey, with photos of the problem.","Written quote listing materials and access.","Work, then after photos on WhatsApp."],
+   faqs:[["Can you quote without a visit?","We can give a guide price. A firm quote needs a survey, as damage is often hidden."],["What does the guarantee cover?","Length, cover and exclusions are written on your quote. " + SLOT + "."],["My roof is leaking now","Call rather than using a form. Keep clear of the area and do not climb on the roof."]],
+   options:["Active leak","Slipped tile","Gutters","Flat roof","Full survey"]}
+];
+/* ===== LOGIC (no edits needed) ===== */
+const $ = s => document.querySelector(s);
+const all = (s, fn, root = document) => root.querySelectorAll(s).forEach(fn);
+const gbp = n => "£" + n.toLocaleString("en-GB", {minimumFractionDigits: n % 1 ? 2 : 0});
+
+all("[data-areas]", e => e.textContent = CONFIG.areas);
+if (CONFIG.owners && CONFIG.address) all("[data-trader]", e => { e.textContent = `TMWebDesigners is the trading name of ${CONFIG.owners}. Address: ${CONFIG.address}.`; e.hidden = false; });
+all("[data-build]", e => e.textContent = gbp(CONFIG.build));
+all("[data-half]", e => e.textContent = gbp(CONFIG.build / 2));
+all("[data-care]", e => e.textContent = gbp(CONFIG.care));
+all("[data-notice]", e => e.textContent = CONFIG.noticeDays);
+all("[data-mail]", e => { e.textContent = CONFIG.email; e.href = "mailto:" + CONFIG.email; });
+all("[data-phone]", e => { e.textContent = CONFIG.phone; e.href = "tel:" + CONFIG.phone.replace(/\s/g, ""); });
+all("[data-wa]", e => e.href = "https://wa.me/" + CONFIG.whatsapp);
+all("[data-terms]", e => {
+  e.href = CONFIG.terms || "#legal";
+  if (!CONFIG.terms) e.onclick = ev => { ev.preventDefault(); const dlg = $("#legal"); dlg.addEventListener("close", () => e.focus(), {once:true}); dlg.showModal(); dlg.scrollTop = 0; $("#legalTitle").focus(); };
+});
+if (CONFIG.testimonial) { $("#quoteProof").textContent = CONFIG.testimonial; $("#quoteProof").hidden = false; }
+$("#year").textContent = new Date().getFullYear();
+
+/* Each demo keeps its own drawer state while you switch tabs */
+const state = DEMOS.map(() => ({open:false, done:"", service:"", day:"", note:""}));
+let current = 0, opener = null;
+
+/* Shared pieces used by the three layouts */
+const photo = ([src, alt], label) => `<div class="ph" data-label="${label}"><img src="${src}" alt="${alt}" loading="lazy" onerror="this.parentNode.classList.add('failed');this.parentNode.setAttribute('role','img');this.parentNode.setAttribute('aria-label',this.alt);this.remove()"></div>`;
+const nav = d => `<div class="s-nav"><span class="brand">${d.name}</span><div class="s-links">${[["services","Services"],["proof","Proof"],["prices","Prices"],["faq","FAQ"]].map(([k,t]) => `<button type="button" data-go="${k}">${t}</button>`).join("")}<button type="button" data-book>Quote</button></div></div>`;
+const faq = d => d.faqs.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+const actions = d => `<div class="s-actions"><button type="button" class="s-btn" data-book>${d.primary}</button><button type="button" class="s-btn alt" data-contact>${d.secondary}</button></div>`;
+const choose = (n, text) => `<button type="button" data-book="${n}" aria-label="${text}: ${n}">${text}</button>`;
+const STOCK = "Illustrative stock photos, not this business’s own work.";
+
+/* One layout per business */
+const LAYOUTS = {
+plumb: d => `
+  <div class="dispatch">24/7 Gas &amp; Leak Line (sample): ${d.phone}</div>${nav(d)}
+  <div class="s-hero"><div><h3>${d.head}</h3><p>${d.text}</p>${actions(d)}</div>
+    <div class="triage" data-sec="services">
+      <div class="tri"><h4>Urgent</h4><p>Active leak, no heating or no hot water. Smell gas? Leave and call 0800 111 999.</p><button type="button" class="s-btn" data-book="Emergency call-out">Request emergency call-out</button></div>
+      <div class="tri"><h4>Planned</h4><p>Boiler service, taps and small jobs at a price agreed up front.</p><button type="button" class="s-btn" data-book="Boiler service">Book planned work</button></div>
+    </div></div>
+  <div class="s-sec" data-sec="prices"><h4>Rate card</h4><div class="panel"><table><tr><th>Job</th><th>Price</th><th>Book</th></tr>${d.rates.map(([n,p,t]) => `<tr><td><strong>${n}</strong><br>${t}</td><td><strong>${p}</strong></td><td>${choose(n,"Select")}</td></tr>`).join("")}</table></div><p class="sample">${d.priceNote}</p></div>
+  <div class="s-sec two" data-sec="proof"><div><h4>On the job</h4><div class="strip">${d.gallery.map(x => photo(x,"Plumbing")).join("")}</div><p class="sample">${STOCK}</p></div>
+    <div><h4>Credentials checklist</h4><ul class="checks">${["Gas work registration","Public liability insurance","Workmanship warranty"].map(x => `<li><strong>${x}</strong><br>${SLOT}</li>`).join("")}</ul></div></div>
+  <div class="s-sec" data-sec="faq"><h4>Questions</h4>${faq(d)}</div>`,
+
+barber: d => `${nav(d)}
+  <div class="s-hero"><span class="badge">Walk-ins welcome · message to check the wait</span><h3>${d.head}</h3><p>${d.text}</p>${actions(d)}</div>
+  <div class="look" data-sec="proof">${[d.hero, ...d.gallery.slice(0,2)].map(x => photo(x,"Barbershop")).join("")}</div>
+  <p class="sample" style="text-align:center">${STOCK} Customer reviews: ${SLOT}.</p>
+  <div class="s-sec" data-sec="services"><h4>Booking your chair</h4><ol class="steps">${d.steps.map((x,i) => `<li><em>${["First","Then","Finally"][i]}</em><br>${x}</li>`).join("")}</ol></div>
+  <div class="s-sec" data-sec="prices"><h4>The menu</h4><ul class="menu">${d.rates.map(([n,p,t]) => `<li><div class="line"><span>${n}</span><i></i><span>${p}</span></div><div>${t} ${choose(n,"Book")}</div></li>`).join("")}</ul><p class="sample" style="text-align:center">${d.priceNote}</p></div>
+  <div class="s-sec hours"><h4>Opening hours</h4><p>Tuesday to Friday: 10am to 7pm<br>Saturday: 9am to 6pm<br>Sunday: 10am to 4pm<br>Monday: closed</p></div>
+  <div class="s-sec" data-sec="faq"><h4>Good to know</h4>${faq(d)}</div>`,
+
+roof: d => `${nav(d)}
+  <div class="s-hero"><h3>${d.head}</h3><p>${d.text}</p>${actions(d)}
+    <div class="bda" data-sec="proof">${d.gallery.map((x,i) => `<figure><figcaption>${["Before","During","After"][i]}</figcaption>${photo(x,"Roofing")}</figure>`).join("")}</div>
+    <p class="sample">Layout example using stock photos of different roofs, not one job. A live site shows your own photos.</p></div>
+  <div class="s-sec" data-sec="services"><h4>Roof systems</h4><div class="specs">${d.systems.map(([n,a,b,job]) => `<div class="spec"><strong>${n}</strong><dl><dt>Covers</dt><dd>${a}</dd><dt>Survey checks</dt><dd>${b}</dd></dl>${choose(job,"Survey this")}</div>`).join("")}</div></div>
+  <div class="s-sec" data-sec="prices"><h4>Guide prices</h4><table>${d.rates.map(([n,p,t]) => `<tr><td><strong>${n}</strong><br>${t}</td><td><strong>${p}</strong></td></tr>`).join("")}</table>
+    <div class="warn"><strong>Survey and scaffolding</strong><p>${d.priceNote} We do not quote firm prices for hidden damage until we have inspected it.</p></div>
+    <p class="sample">Insurance, memberships and guarantee: ${SLOT}.</p></div>
+  <div class="s-sec" data-sec="faq"><h4>Questions and guarantee</h4>${faq(d)}</div>`
+};
+
+function show(i){
+  current = i; opener = null;
+  const d = DEMOS[i], s = state[i];
+  $("#screen").innerHTML = `<div class="site d-${d.layout}" style="--c:${d.colour};--a:${d.accent}">${LAYOUTS[d.layout](d)}
+    <div class="s-foot">Covering ${d.area} and nearby · ${d.phone}<br>Demo business. Not taking real bookings.</div>
+    <div class="drawer" role="group" aria-labelledby="dTitle" ${s.open ? "" : "hidden"}></div></div>`;
+  $("#screen").scrollTop = 0;
+  if (s.open) drawer();
+  all("[data-go]", b => b.onclick = () => {
+    const t = $(`#screen [data-sec="${b.dataset.go}"]`);
+    $("#screen").scrollTop += t.getBoundingClientRect().top - $("#screen").getBoundingClientRect().top - $("#screen .s-nav").offsetHeight;
+    t.tabIndex = -1; t.focus({preventScroll:true});
+  }, $("#screen"));
+  all("[data-book]", b => b.onclick = () => openDrawer(b, b.dataset.book, ""), $("#screen"));
+  all("[data-contact]", b => b.onclick = () => openDrawer(b, "", `Demo only: on a live site, “${d.secondary}” opens your phone or WhatsApp.`), $("#screen"));
+  all("#tabs button", b => { const on = b.dataset.i == i; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+  $("#frame").setAttribute("aria-label", d.name + " demo");
+}
+function openDrawer(button, service, message){
+  const s = state[current];
+  opener = button; s.open = true; s.done = message;
+  if (service) s.service = service;
+  drawer();
+  $("#dTitle").focus({preventScroll:true});
+}
+function closeDrawer(){
+  state[current].open = false;
+  $("#screen .drawer").hidden = true;
+  (opener || $("#screen [data-book]")).focus({preventScroll:true});
+}
+function drawer(){
+  const d = DEMOS[current], s = state[current], box = $("#screen .drawer");
+  box.hidden = false;
+  box.innerHTML = `<div class="row"><h4 id="dTitle" tabindex="-1">${s.done ? "Confirmation" : d.primary}</h4><button type="button" class="x">Close</button></div>` +
+    (s.done ? `<p role="status"></p><button type="button" class="x again">Start again</button>` :
+    `<form><label>Service<select name="service">${d.options.concat(d.options.includes(s.service) || !s.service ? [] : [s.service]).map(o => `<option${o === s.service ? " selected" : ""}>${o}</option>`).join("")}</select></label>
+      <label>Preferred day<select name="day">${["As soon as possible","Tuesday","Wednesday","Thursday","Friday","Saturday"].map(o => `<option${o === s.day ? " selected" : ""}>${o}</option>`).join("")}</select></label>
+      <label>Postcode area or note (demo, don’t enter personal details)<input name="note"></label>
+      <button class="go">Show confirmation</button></form>`);
+  box.querySelector(".x").onclick = closeDrawer;
+  if (s.done) {
+    box.querySelector("[role=status]").textContent = s.done;
+    box.querySelector(".again").onclick = () => { s.done = ""; drawer(); $("#dTitle").focus({preventScroll:true}); };
+    return;
+  }
+  const f = box.querySelector("form");
+  f.elements.note.value = s.note;
+  s.service = f.elements.service.value; s.day = f.elements.day.value;
+  f.oninput = () => { s.service = f.elements.service.value; s.day = f.elements.day.value; s.note = f.elements.note.value; };
+  f.onsubmit = e => {
+    e.preventDefault(); f.oninput();
+    s.done = `Demo only, nothing was sent. You chose ${s.service}, ${s.day.toLowerCase()}. On a live site, ${d.name} would receive this and confirm a time.`;
+    drawer(); $("#dTitle").focus({preventScroll:true});
+  };
+}
+$("#screen").addEventListener("keydown", e => { if (e.key === "Escape" && state[current].open) closeDrawer(); });
+
+$("#tabs").innerHTML = DEMOS.map((d,i) => `<button type="button" role="tab" aria-controls="frame" data-i="${i}">${d.tab}</button>`).join("");
+all("#tabs button", b => {
+  b.onclick = () => show(+b.dataset.i);
+  b.onkeydown = e => {
+    const step = {ArrowRight:1, ArrowLeft:-1}[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const next = (+b.dataset.i + step + DEMOS.length) % DEMOS.length;
+    show(next); $(`#tabs [data-i="${next}"]`).focus();
+  };
+});
+all("[data-view]", b => b.onclick = () => {
+  $("#frame").classList.toggle("mobile", b.dataset.view === "mobile");
+  all("[data-view]", x => x.setAttribute("aria-pressed", x === b));
+});
+show(0);
+
+$("#copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(CONFIG.email); $("#copied").textContent = "Email address copied."; }
+  catch { $("#copied").textContent = "Couldn’t copy. Press and hold the address to copy it."; }
+};
+if (CONFIG.formspree) $("#mailNote").hidden = true;
+else $("#send").textContent = "Open email to send";
+
+$("#form").onsubmit = async e => {
+  e.preventDefault();
+  const form = e.target, data = new FormData(form), status = $("#status"), button = $("#send");
+  if (data.get("_gotcha")) return;
+  data.delete("_gotcha");
+  if (!CONFIG.formspree) {
+    const body = [...data].map(([k,v]) => `${k}: ${v}`).join("\n");
+    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Website preview request")}&body=${encodeURIComponent(body)}`;
+    status.textContent = "Not sent yet: press send in your email app. If it didn’t open, email " + CONFIG.email + " or use WhatsApp.";
+    return;
+  }
+  button.disabled = true;
+  status.textContent = "Sending your request…";
+  try {
+    const res = await fetch(CONFIG.formspree, {method:"POST", body:data, headers:{Accept:"application/json"}});
+    if (!res.ok) throw new Error();
+    form.reset();
+    status.textContent = "Request sent. We’ll reply within two working days.";
+  } catch {
+    status.textContent = "Your request wasn’t sent. Try again or email " + CONFIG.email + ".";
+  }
+  button.disabled = false;
+};
+</script>
+</body>
+</html>
